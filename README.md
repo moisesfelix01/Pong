@@ -1,2 +1,2 @@
 # Pong
-CSST326 Project1
+CST326 Project1
