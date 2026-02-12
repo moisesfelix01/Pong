@@ -11,6 +11,8 @@ TagManager:
   - South Wall
   - East Wall
   - West Wall
+  - CylinderPU
+  - CubePU
   layers:
   - Default
   - TransparentFX

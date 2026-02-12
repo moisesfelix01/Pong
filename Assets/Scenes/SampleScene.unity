@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 56905279}
   - component: {fileID: 56905278}
   - component: {fileID: 56905283}
+  - component: {fileID: 56905284}
   m_Layer: 0
   m_Name: Ball
   m_TagString: Untagged
@@ -273,13 +274,117 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Ball
   gameOverTextObject: {fileID: 925791940}
+  cylinderPrefab: {fileID: 9132297726158335930, guid: bb780b378bb72c14a97b3653b97a52ad, type: 3}
+  cubePrefab: {fileID: 6501130305283196396, guid: d6effdc14f71d3b45b6a6e579dd46b52, type: 3}
   pOneCountText: {fileID: 2086726551}
   pTwoCountText: {fileID: 1007718556}
   pOneScore: 0
   pTwoScore: 0
+  baseSize: {x: 0, y: 0, z: 0}
   multiplier: 2
   speed: 250
   maxAngle: 60
+  round: 0
+  topPaddleCollision: {fileID: 8300000, guid: c91afe67fef32224bbc3e8affdf816ec, type: 3}
+  bottomPaddleCollision: {fileID: 8300000, guid: 01e77901358ce73418f447e46cdb0773, type: 3}
+  clapping: {fileID: 8300000, guid: 0255b633943ac9348bb18d9dfe85bac1, type: 3}
+--- !u!82 &56905284
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 56905277}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 0
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -444,10 +549,10 @@ Light:
   m_GameObject: {fileID: 410087039}
   m_Enabled: 1
   serializedVersion: 12
-  m_Type: 1
+  m_Type: 2
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 2
-  m_Range: 10
+  m_Intensity: 2500
+  m_Range: 32.08
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 10, y: 10}
@@ -509,7 +614,7 @@ Transform:
   m_GameObject: {fileID: 410087039}
   serializedVersion: 2
   m_LocalRotation: {x: 0.40821788, y: -0.23456968, z: 0.10938163, w: 0.8754261}
-  m_LocalPosition: {x: 0, y: 3, z: 0}
+  m_LocalPosition: {x: 0, y: 10.82, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -908,6 +1013,9 @@ MonoBehaviour:
   paddleSpeed: 20
   maxZ: 6
   direction: 0
+  pOneCountText: {fileID: 2086726551}
+  pTwoCountText: {fileID: 1007718556}
+  cylinderPU: {fileID: 0}
 --- !u!65 &899486493
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1093,7 +1201,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 256
   m_textAlignment: 65535
@@ -1460,6 +1568,9 @@ MonoBehaviour:
   paddleSpeed: 20
   maxZ: 6
   direction: 0
+  pOneCountText: {fileID: 2086726551}
+  pTwoCountText: {fileID: 1007718556}
+  cylinderPU: {fileID: 0}
 --- !u!65 &1608868409
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1546,7 +1657,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1608868407}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
   m_LocalPosition: {x: -20, y: 0, z: 0}
   m_LocalScale: {x: 5, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1706,7 +1817,7 @@ GameObject:
   - component: {fileID: 1845904855}
   m_Layer: 5
   m_Name: Canvas
-  m_TagString: Untagged
+  m_TagString: CylinderPU
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2159,10 +2270,10 @@ SceneRoots:
   - {fileID: 410087041}
   - {fileID: 330585546}
   - {fileID: 832575519}
-  - {fileID: 1608868412}
-  - {fileID: 899486496}
   - {fileID: 1474861807}
   - {fileID: 1735849935}
-  - {fileID: 56905282}
   - {fileID: 1845904858}
   - {fileID: 2082557828}
+  - {fileID: 1608868412}
+  - {fileID: 899486496}
+  - {fileID: 56905282}
